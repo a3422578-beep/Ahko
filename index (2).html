@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>AHK | فروشگاه گرافیک</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0b1020;--panel:#151d31;--gold:#d8b15a;--muted:#aab3c5;--line:#29344c}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#f7f8fb;line-height:1.8}
+header{padding:22px max(18px,calc((100% - 1050px)/2));background:linear-gradient(120deg,#111827,#202b43);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:15px;background:var(--gold);color:#111827;display:grid;place-items:center;font-weight:900;font-size:21px}
+h1{font-size:24px;margin:0}header p{margin:2px 0;color:var(--muted);font-size:13px}
+main{max-width:1050px;margin:auto;padding:20px 16px 50px}
+.hero{padding:26px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(circle at 85% 10%,#514222 0,#1b263b 38%,#121a2b 75%);margin-bottom:20px}
+.hero h2{font-size:clamp(23px,5vw,36px);margin:0 0 8px}.gold{color:var(--gold)}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}
+.card{cursor:pointer;transition:.15s}.card:hover,.card.active{border-color:var(--gold);transform:translateY(-2px)}
+.card .emoji{font-size:26px}.card h3{margin:5px 0}.card p{margin:0;color:var(--muted);font-size:13px}
+section{margin:22px 0}h2.section{font-size:20px;margin:0 0 12px}
+label{display:block;font-size:13px;margin:10px 0 4px;color:#dce2ed}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1425;color:white;font:inherit}
+textarea{min-height:90px;resize:vertical}
+button,.button{border:0;border-radius:11px;padding:12px 17px;background:var(--gold);color:#151515;font-weight:bold;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.button.secondary{background:#26334d;color:#fff;border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.notice{background:#302817;border:1px solid #6d5525;color:#f5dfac;padding:12px;border-radius:12px;font-size:12px}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--muted);font-size:12px}
+a{color:var(--gold)}.small{font-size:12px}.hidden{display:none}
+#toast{position:fixed;bottom:18px;left:18px;right:18px;max-width:520px;margin:auto;background:#24334c;border:1px solid var(--gold);padding:12px 16px;border-radius:12px;display:none}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">AHK</div><div><h1>AHK GRAPHIC</h1><p>فروشگاه خدمات طراحی و گرافیک</p></div></div></header>
+<main>
+<div class="hero"><div class="gold small">CREATIVE DESIGN STORE</div><h2>ایده‌های شما، <span class="gold">طراحی حرفه‌ای ما</span></h2><p class="muted">خدمات طراحی لوگو، پوستر، بنر، محتوای اینستاگرام و ویرایش عکس</p><div class="row"><a class="button" href="#order">ثبت سفارش</a><a class="button secondary" href="https://instagram.com/ah-bagherpour" target="_blank" rel="noopener">اینستاگرام</a></div></div>
+<section><h2 class="section">خدمات گرافیکی</h2><div class="grid" id="services">
+<div class="card active" data-service="طراحی لوگو"><div class="emoji">✒️</div><h3>طراحی لوگو</h3><p>طراحی لوگوی اختصاصی و هویت بصری</p></div>
+<div class="card" data-service="طراحی پوستر"><div class="emoji">🖼️</div><h3>طراحی پوستر</h3><p>پوستر تبلیغاتی، مناسبتی و رویدادی</p></div>
+<div class="card" data-service="طراحی بنر"><div class="emoji">📐</div><h3>طراحی بنر</h3><p>بنر تبلیغاتی و فروشگاهی</p></div>
+<div class="card" data-service="کارت ویزیت"><div class="emoji">💳</div><h3>کارت ویزیت</h3><p>طراحی کارت ویزیت حرفه‌ای</p></div>
+<div class="card" data-service="پست و استوری اینستاگرام"><div class="emoji">📱</div><h3>پست و استوری</h3><p>محتوای بصری برای شبکه‌های اجتماعی</p></div>
+<div class="card" data-service="ویرایش عکس"><div class="emoji">✨</div><h3>ویرایش عکس</h3><p>ادیت و اصلاح تصاویر</p></div>
+</div></section>
+<section class="panel" id="order"><h2 class="section">ثبت درخواست سفارش</h2>
+<form id="orderForm">
+<label for="service">نوع خدمت</label><select id="service"><option>طراحی لوگو</option><option>طراحی پوستر</option><option>طراحی بنر</option><option>کارت ویزیت</option><option>پست و استوری اینستاگرام</option><option>ویرایش عکس</option><option>سایر موارد</option></select>
+<label for="name">نام مشتری</label><input id="name" required maxlength="70" placeholder="نام و نام خانوادگی">
+<label for="phone">شماره تماس</label><input id="phone" required inputmode="tel" maxlength="20" placeholder="شماره تماس برای هماهنگی">
+<label for="desc">توضیحات سفارش</label><textarea id="desc" required maxlength="1200" placeholder="ابعاد، رنگ‌بندی، متن و جزئیات طرح را بنویسید"></textarea>
+<div class="row" style="margin-top:14px"><button type="submit">ارسال درخواست سفارش</button><button type="reset" class="secondary">پاک کردن فرم</button></div>
+</form><p class="small muted">پس از ثبت فرم، اطلاعات پرداخت در همین صفحه نمایش داده می‌شود. برای ارسال سفارش، پیام واتساپ نیز آماده خواهد شد.</p>
+<div id="paymentPanel" class="panel hidden" style="margin-top:16px;border-color:var(--gold)">
+<h2 class="section">اطلاعات پرداخت سفارش</h2>
+<p class="muted small">پس از هماهنگی مبلغ نهایی با طراح، در صورت تمایل می‌توانید از اطلاعات زیر استفاده کنید.</p>
+<p><b>نام صاحب کارت:</b> امیرحسین باقرپور</p>
+<p><b>شماره کارت:</b> <span dir="ltr" style="font-weight:bold;letter-spacing:1px">6219 8619 5701 6362</span></p>
+<div class="row"><button type="button" id="copyCard">کپی شماره کارت</button><span class="small muted" id="copyStatus" aria-live="polite"></span></div>
+<div class="notice" style="margin-top:12px">این صفحه فقط اطلاعات پرداخت را نمایش می‌دهد و تراکنش بانکی انجام نمی‌دهد. قبل از پرداخت، مبلغ و جزئیات سفارش را با صاحب فروشگاه تأیید کنید.</div>
+</div>
+</section>
+<section class="panel"><h2 class="section">راه‌های ارتباطی</h2><p>اینستاگرام: <a href="https://instagram.com/ah-bagherpour" target="_blank" rel="noopener">@ah-bagherpour</a></p><p>تلفن تماس: <a href="tel:09121051821" dir="ltr">09121051821</a></p></section>
+<section class="notice"><b>پرداخت:</b> در این نسخه پرداخت آنلاین فعال نیست. پیش از دریافت وجه، مبلغ و شرایط سفارش را با مشتری هماهنگ کنید و اطلاعات پرداخت را فقط از مسیر امن و مورد تأیید بانک ارائه دهید. شماره کارت در این نسخه ذخیره یا نمایش داده نمی‌شود.</section>
+</main><footer>© AHK Graphic Store — طراحی و گرافیک با امیرحسین باقرپور</footer><div id="toast" role="status"></div>
+<script>
+const cards=[...document.querySelectorAll('.card')], service=document.getElementById('service');
+cards.forEach(c=>c.addEventListener('click',()=>{cards.forEach(x=>x.classList.remove('active'));c.classList.add('active');service.value=c.dataset.service;document.getElementById('order').scrollIntoView({behavior:'smooth'})}));
+document.getElementById('orderForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const data={service:service.value,name:document.getElementById('name').value,phone:document.getElementById('phone').value,desc:document.getElementById('desc').value};
+ const msg=`سلام، درخواست سفارش جدید در AHK:%0Aخدمت: ${encodeURIComponent(data.service)}%0Aنام: ${encodeURIComponent(data.name)}%0Aتلفن: ${encodeURIComponent(data.phone)}%0Aتوضیحات: ${encodeURIComponent(data.desc)}`;
+ document.getElementById('paymentPanel').classList.remove('hidden');
+ document.getElementById('paymentPanel').scrollIntoView({behavior:'smooth',block:'center'});
+ const url='https://wa.me/?text='+msg;
+ window.open(url,'_blank','noopener');
+});
+document.getElementById('copyCard').addEventListener('click',async()=>{
+ const card='6219861957016362';
+ try{await navigator.clipboard.writeText(card);document.getElementById('copyStatus').textContent='شماره کارت کپی شد.';}
+ catch(e){document.getElementById('copyStatus').textContent='کپی خودکار ممکن نیست؛ شماره کارت را دستی انتخاب کنید.';}
+});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
